@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Уровень 4: Логический анализ</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135px, #1e293b 0%, #0f172a 100%);
+            color: #f8fafc;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background-color: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 40px 30px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            max-width: 650px;
+            width: 100%;
+            animation: fadeIn 0.6s ease-in-out;
+        }
+        h1 {
+            color: #3498db;
+            text-align: center;
+            margin-top: 0;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+        .instruction {
+            font-style: italic;
+            color: #94a3b8;
+            margin-bottom: 30px;
+            text-align: center;
+            line-height: 1.6;
+            font-size: 15px;
+        }
+        .puzzle-box {
+            background-color: rgba(15, 23, 42, 0.6);
+            padding: 25px;
+            border-radius: 12px;
+            border-left: 4px solid #3498db;
+            margin-bottom: 30px;
+            line-height: 1.8;
+            color: #e2e8f0;
+            font-size: 16px;
+        }
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        input[type="text"] {
+            padding: 14px;
+            background-color: rgba(15, 23, 42, 0.8);
+            border: 2px solid #334155;
+            border-radius: 8px;
+            font-size: 16px;
+            color: #fff;
+            outline: none;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        input[type="text"]:focus {
+            border-color: #3498db;
+            box-shadow: 0 0 8px rgba(52, 152, 219, 0.4);
+        }
+        button {
+            padding: 14px;
+            background-color: #3498db;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.2s ease;
+        }
+        button:hover {
+            background-color: #2980b9;
+            transform: translateY(-1px);
+        }
+        .result-box {
+            display: none;
+            margin-top: 25px;
+            padding: 25px;
+            background: linear-gradient(135px, #22c55e 0%, #16a34a 100%);
+            color: white;
+            border-radius: 12px;
+            text-align: center;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        .result-box a {
+            color: #fef08a;
+            font-weight: bold;
+            text-decoration: underline;
+            font-size: 18px;
+        }
+        .error-message {
+            display: none;
+            color: #f87171;
+            margin-top: 15px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Уровень 4: Логический анализ</h1>
+    <p class="instruction">
+        Используйте теорию множеств для решения аналитической задачи ИТ-отдела.
+    </p>
+
+    <div class="puzzle-box">
+        <strong>Аналитическая задача:</strong> <br>
+        В техническом отделе работают ровно 40 специалистов. Из них 25 человек пишут код на JavaScript, а 22 человека пишут код на Python. При этом известно, что 5 сотрудников вообще не умеют программировать ни на одном из этих двух языков.
+        <br><br>
+        <strong>Вопрос:</strong> Сколько сотрудников программируют <u>только</u> на Python?
+        <br><br>
+        <span style="color: #3498db; font-size: 14px;">(Введите ответ в виде одного числа)</span>
+    </div>
+
+    <div class="input-group">
+        <input type="text" id="answerInput" placeholder="Введите число сотрудников">
+        <button onclick="checkAnswer()">Проверить расчет</button>
+    </div>
+
+    <div id="errorMessage" class="error-message">Неверно. Подсказка: сначала найдите, сколько людей знают хотя бы один язык, затем определите тех, кто знает оба языка сразу (пересечение кругов Эйлера).</div>
+
+    <div id="resultBox" class="result-box">
+        <h3>🎉 Расчет абсолютно точен! Задача решена.</h3>
+        <p>Ваш четвертый фрагмент пазла: <strong style="font-size: 20px;">НА</strong></p>
+        <p style="margin-top: 15px;"><a href="https://mrz46r0t-hub.github.io/zxc5/" id="nextLevelLink">Перейти к Финальному Уровню</a></p>
+    </div>
+</div>
+
+<script>
+    function checkAnswer() {
+        const userAnswer = document.getElementById('answerInput').value.trim();
+        const resultBox = document.getElementById('resultBox');
+        const errorMessage = document.getElementById('errorMessage');
+
+        // Правильный ответ — 10
+        if (userAnswer === '10') {
+            resultBox.style.display = 'block';
+            errorMessage.style.display = 'none';
+        } else {
+            errorMessage.style.display = 'block';
+            resultBox.style.display = 'none';
+        }
+    }
+</script>
+
+</body>
+</html>
